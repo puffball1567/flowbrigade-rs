@@ -15,20 +15,35 @@ The Rust crate version and the FlowBrigade core version are intentionally
 separate. The crate version tracks the Rust wrapper's own API stability, while
 the core version and C ABI version describe the native library it links to.
 
-## Build
+## Installation
 
-Build the FlowBrigade shared library from the main Nim project first:
-
-```sh
-nimble cabi
-```
-
-By default this crate links against `/tmp/libflowbrigade.so`. To use another
-directory:
+Install Nim and FlowBrigade first:
 
 ```sh
-FLOWBRIGADE_LIB_DIR=/path/to/lib cargo test
+curl https://nim-lang.org/choosenim/init.sh -sSf | sh
+nimble refresh
+nimble install flowbrigade
 ```
+
+Then add the Rust crate:
+
+```sh
+cargo add flowbrigade
+```
+
+During `cargo build`, this crate uses `nimble path flowbrigade` to find the
+installed Nim package, builds FlowBrigade's C ABI library into Cargo's build
+output directory, and links the Rust wrapper to it.
+
+For local FlowBrigade development, point the binding at a checkout:
+
+```sh
+FLOWBRIGADE_SOURCE_DIR=/path/to/flowbrigade cargo test
+```
+
+If you already built the native library yourself, set `FLOWBRIGADE_LIB_DIR` to
+the directory containing `libflowbrigade.so`, `libflowbrigade.dylib`, or
+`flowbrigade.dll`.
 
 ## Example
 
