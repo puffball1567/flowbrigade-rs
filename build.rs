@@ -28,8 +28,9 @@ fn build_from_flowbrigade_source() -> PathBuf {
     if !source_file.is_file() {
         panic!(
             "FlowBrigade source was found at '{}', but '{}' does not exist.\n\
-             Install FlowBrigade with `nimble install flowbrigade`, or set \
-             FLOWBRIGADE_SOURCE_DIR to a local FlowBrigade checkout.",
+             Install FlowBrigade with `nimble refresh` and \
+             `nimble install flowbrigade`, or set FLOWBRIGADE_SOURCE_DIR to a \
+             local FlowBrigade checkout.",
             source_dir.display(),
             source_file.display()
         );
@@ -61,8 +62,8 @@ fn build_from_flowbrigade_source() -> PathBuf {
         panic!(
             "failed to build FlowBrigade native library from '{}'.\n\
              Make sure Nim is installed and FlowBrigade is available via \
-             `nimble install flowbrigade`, or set FLOWBRIGADE_LIB_DIR to an \
-             existing native library directory.",
+             `nimble refresh` and `nimble install flowbrigade`, or set \
+             FLOWBRIGADE_LIB_DIR to an existing native library directory.",
             source_dir.display()
         );
     }
