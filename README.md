@@ -12,7 +12,7 @@ points to an existing native FlowBrigade library. See
 
 ## Compatibility
 
-`flowbrigade` Rust crate `0.1.1` targets FlowBrigade core `0.4.0` or later and
+`flowbrigade` Rust crate `0.1.2` targets FlowBrigade core `0.4.0` or later and
 FlowBrigade C ABI version `2`.
 
 The Rust crate version and the FlowBrigade core version are intentionally
