@@ -25,6 +25,7 @@ Out of scope:
 
 ## Development Setup
 
+This crate targets FlowBrigade core `0.4.0` or later and C ABI version `2`.
 Build the FlowBrigade shared library from the main Nim project first:
 
 ```sh
@@ -68,4 +69,3 @@ opaque handles, document that handles should not be shared across threads
 without synchronization unless the Rust type explicitly provides it.
 
 Report security issues privately using `SECURITY.md`.
-

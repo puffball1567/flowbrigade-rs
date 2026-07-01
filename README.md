@@ -6,6 +6,15 @@ The Nim package remains the reference implementation. This crate is a thin,
 safe wrapper around the exported C ABI and intentionally starts with the stable
 subset already present in `include/flowbrigade.h`.
 
+## Compatibility
+
+`flowbrigade` Rust crate `0.1.0` targets FlowBrigade core `0.4.0` or later and
+FlowBrigade C ABI version `2`.
+
+The Rust crate version and the FlowBrigade core version are intentionally
+separate. The crate version tracks the Rust wrapper's own API stability, while
+the core version and C ABI version describe the native library it links to.
+
 ## Build
 
 Build the FlowBrigade shared library from the main Nim project first:
@@ -35,18 +44,28 @@ assert!(decision.allowed);
 # Ok::<(), flowbrigade::Error>(())
 ```
 
-## Current Surface
+## Implemented Surface
 
-- ABI version and feature checks
-- duration parsing and formatting
-- fixed, linear, and exponential backoff policies
-- token bucket limiter
-- fixed-window limiter
-- keyed fixed-window limiter
-- bulkhead
-- budget ledger
-- timeout and deadline
-
-The C ABI does not yet expose every Nim feature. GCRA and RetryAllowance should
-be added here after they are exported through the C ABI.
-
+| Area | Rust API |
+| --- | --- |
+| ABI metadata | `abi_version`, `abi_version_string`, `abi_supports` |
+| Duration helpers | `parse_duration`, `format_duration` |
+| Backoff | `BackoffPolicy::fixed`, `BackoffPolicy::linear`, `BackoffPolicy::exponential`, `delay_for` |
+| Token bucket | `TokenBucket` with inspect, consume, reset, configuration, and available-token helpers |
+| GCRA | `GcraLimiter` with inspect, consume, allow, reset, configuration, interval, and capacity helpers |
+| Fixed window | `FixedWindow` with inspect, consume, reset, configuration, and usage helpers |
+| Keyed fixed window | `KeyedFixedWindow` with inspect, consume, clear, reset, reset-all, active-key, and configuration helpers |
+| Keyed GCRA | `KeyedGcraLimiter` with inspect, consume, allow, prune, clear, reset, reset-all, active-key, and configuration helpers |
+| Sliding window | `SlidingWindow` with inspect, consume, reset, configuration, and current-use helpers |
+| Circuit breaker | `CircuitBreaker` with allow, success/failure recording, and state helpers |
+| Bulkhead | `Bulkhead` with inspect, acquire, and release helpers |
+| Keyed bulkhead | `KeyedBulkhead` with inspect, acquire, release, clear, and active-key helpers |
+| Budget ledger | `BudgetLedger` with inspect, consume, refund, reset, and reset-all helpers |
+| Retry allowance | `RetryAllowance` with original/retry recording, retry inspection, allow, clear, reset, reset-all, prune, active-key, and configuration helpers |
+| Timeout and deadline | `Timeout`, `Deadline`, elapsed/remaining/expired checks, and deadline clamp |
+| Lock store | `LockStore`, `LockLease`, acquire/release/refresh/inspect helpers |
+| Throttle and debounce | `Throttle`, `Debouncer` state helpers |
+| Retry callback runner | `retry_run` with Rust callback wrappers |
+| Fallback callback runner | `fallback_run` with ordered Rust provider callbacks |
+| Limiter registry | `LimiterRegistry` for named fixed, sliding, token bucket, keyed fixed, compound, and callback-backed stored fixed-window limiters |
+| Observability export | `RateLimitDecision` and `BudgetDecision` JSON/Prometheus text export |
