@@ -24,17 +24,7 @@ fn build_from_flowbrigade_source() -> PathBuf {
         .map(PathBuf::from)
         .unwrap_or_else(|_| nimble_flowbrigade_path());
 
-    let source_file = source_dir.join("src").join("flowbrigade_c.nim");
-    if !source_file.is_file() {
-        panic!(
-            "FlowBrigade source was found at '{}', but '{}' does not exist.\n\
-             Install FlowBrigade with `nimble refresh` and \
-             `nimble install flowbrigade`, or set FLOWBRIGADE_SOURCE_DIR to a \
-             local FlowBrigade checkout.",
-            source_dir.display(),
-            source_file.display()
-        );
-    }
+    let (source_file, import_path) = flowbrigade_source_layout(&source_dir);
 
     let out_dir = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR is set by Cargo"));
     let native_dir = out_dir.join("flowbrigade-native");
@@ -45,7 +35,7 @@ fn build_from_flowbrigade_source() -> PathBuf {
         .arg("c")
         .arg("--mm:arc")
         .arg("--app:lib")
-        .arg(format!("-p:{}", source_dir.join("src").display()))
+        .arg(format!("-p:{}", import_path.display()))
         .arg(format!("--out:{}", lib_path.display()))
         .arg(&source_file)
         .status()
@@ -69,6 +59,28 @@ fn build_from_flowbrigade_source() -> PathBuf {
     }
 
     native_dir
+}
+
+fn flowbrigade_source_layout(source_dir: &Path) -> (PathBuf, PathBuf) {
+    let checkout_source = source_dir.join("src").join("flowbrigade_c.nim");
+    if checkout_source.is_file() {
+        return (checkout_source, source_dir.join("src"));
+    }
+
+    let nimble_source = source_dir.join("flowbrigade_c.nim");
+    if nimble_source.is_file() {
+        return (nimble_source, source_dir.to_path_buf());
+    }
+
+    panic!(
+        "FlowBrigade source was found at '{}', but no C ABI source file was found.\n\
+         Expected either '{}' for a source checkout or '{}' for a Nimble package.\n\
+         Install FlowBrigade with `nimble refresh` and `nimble install flowbrigade`, \
+         or set FLOWBRIGADE_SOURCE_DIR to a local FlowBrigade checkout.",
+        source_dir.display(),
+        checkout_source.display(),
+        nimble_source.display()
+    );
 }
 
 fn nimble_flowbrigade_path() -> PathBuf {

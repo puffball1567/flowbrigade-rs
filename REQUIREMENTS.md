@@ -56,7 +56,7 @@ The directory should contain one of:
 
 ## Version Compatibility
 
-`flowbrigade` Rust crate `0.1.2` targets FlowBrigade core `0.4.0` or later and
+`flowbrigade` Rust crate `0.1.3` targets FlowBrigade core `0.4.0` or later and
 FlowBrigade C ABI version `2`.
 
 The Rust crate version and FlowBrigade core version are intentionally separate.
