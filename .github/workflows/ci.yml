@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Rust stable
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout binding
+        uses: actions/checkout@v4
+
+      - name: Checkout FlowBrigade
+        uses: actions/checkout@v4
+        with:
+          repository: puffball1567/flowbrigade
+          path: flowbrigade-core
+
+      - name: Setup Nim
+        uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: stable
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Build FlowBrigade C ABI
+        working-directory: flowbrigade-core
+        run: nimble cabi
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Run tests
+        env:
+          FLOWBRIGADE_LIB_DIR: /tmp
+        run: cargo test
+
+      - name: Run clippy
+        env:
+          FLOWBRIGADE_LIB_DIR: /tmp
+        run: cargo clippy -- -D warnings
+
+      - name: Run quickstart example
+        env:
+          FLOWBRIGADE_LIB_DIR: /tmp
+        run: cargo run --example quickstart
+
