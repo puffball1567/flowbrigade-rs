@@ -1,11 +1,17 @@
 [package]
 name = "flowbrigade"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 description = "Rust bindings for FlowBrigade's C ABI."
 license = "Apache-2.0"
 repository = "https://github.com/puffball1567/flowbrigade-rs"
 readme = "README.md"
+keywords = ["flow-control", "rate-limiting", "ffi", "nim"]
+categories = ["api-bindings", "concurrency"]
+exclude = [
+  ".github/",
+  ".gitignore",
+]
 
 [lib]
 name = "flowbrigade"
