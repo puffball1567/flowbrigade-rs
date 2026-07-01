@@ -26,11 +26,19 @@ Out of scope:
 ## Development Setup
 
 This crate targets FlowBrigade core `0.4.0` or later and C ABI version `2`.
-Build the FlowBrigade shared library from the main Nim project first:
+Install Nim and FlowBrigade first:
 
 ```sh
-cd /path/to/flowbrigade
-nimble cabi
+curl https://nim-lang.org/choosenim/init.sh -sSf | sh
+nimble refresh
+nimble install flowbrigade
+```
+
+For local development against a FlowBrigade checkout, set
+`FLOWBRIGADE_SOURCE_DIR`:
+
+```sh
+FLOWBRIGADE_SOURCE_DIR=/path/to/flowbrigade cargo test
 ```
 
 Then run the Rust checks from this repository:
@@ -42,11 +50,9 @@ cargo clippy -- -D warnings
 cargo run --example quickstart
 ```
 
-If the shared library is not in `/tmp`, set `FLOWBRIGADE_LIB_DIR`:
-
-```sh
-FLOWBRIGADE_LIB_DIR=/path/to/lib cargo test
-```
+If you already built the native library yourself, set `FLOWBRIGADE_LIB_DIR` to
+the directory containing `libflowbrigade.so`, `libflowbrigade.dylib`, or
+`flowbrigade.dll`.
 
 ## FFI Workflow
 
