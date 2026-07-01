@@ -6,9 +6,13 @@ The Nim package remains the reference implementation. This crate is a thin,
 safe wrapper around the exported C ABI and intentionally starts with the stable
 subset already present in `include/flowbrigade.h`.
 
+This crate requires Nim/Nimble at build time unless `FLOWBRIGADE_LIB_DIR`
+points to an existing native FlowBrigade library. See
+[REQUIREMENTS.md](REQUIREMENTS.md) for the full setup requirements.
+
 ## Compatibility
 
-`flowbrigade` Rust crate `0.1.0` targets FlowBrigade core `0.4.0` or later and
+`flowbrigade` Rust crate `0.1.1` targets FlowBrigade core `0.4.0` or later and
 FlowBrigade C ABI version `2`.
 
 The Rust crate version and the FlowBrigade core version are intentionally
